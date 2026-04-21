@@ -137,8 +137,8 @@ async def websocket_endpoint(websocket: WebSocket, session_id: str):
 
             msg_type = message.get("type", "")
 
-            # Only relay signaling messages — never file data
-            ALLOWED_TYPES = {"offer", "answer", "candidate", "burn", "transfer_complete", "metadata"}
+            # Only relay true WebRTC signaling — never file data or transfer control
+            ALLOWED_TYPES = {"offer", "answer", "candidate", "burn"}
             if msg_type not in ALLOWED_TYPES:
                 continue
 
